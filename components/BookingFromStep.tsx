@@ -6,35 +6,39 @@ import {
   bookingFormSchema,
   type BookingFormValues,
 } from "@/lib/bookingFormSchema";
+import { useEffect } from "react";
 
 type BookingFormProps = {
-  onSubmitSuccess: () => void;
+  defaultValues: BookingFormValues;
+  onSubmitSuccess: (values: BookingFormValues) => void;
   onBack: () => void;
 };
 
-const BookingForm = ({ onSubmitSuccess, onBack }: BookingFormProps) => {
+const BookingForm = ({
+  onSubmitSuccess,
+  onBack,
+  defaultValues,
+}: BookingFormProps) => {
   const {
     register,
+    reset,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<BookingFormValues>({
     resolver: zodResolver(bookingFormSchema),
     mode: "onBlur",
     reValidateMode: "onChange",
-    defaultValues: {
-      firstName: "",
-      lastName: "",
-      email: "",
-      travellers: "",
-      phone: "",
-      specialRequests: "",
-    },
+    defaultValues,
   });
 
-  const onSubmit = async (_data: BookingFormValues) => {
+  useEffect(() => {
+    reset(defaultValues);
+  }, [defaultValues, reset]);
+
+  const onSubmit = async (data: BookingFormValues) => {
     await new Promise((r) => setTimeout(r, 1500));
-    console.log("Booking form submitted:", _data);
-    onSubmitSuccess();
+    console.log("Booking form submitted:", data);
+    onSubmitSuccess(data);
   };
 
   const inputBase =
@@ -163,12 +167,11 @@ const BookingForm = ({ onSubmitSuccess, onBack }: BookingFormProps) => {
         </div>
       </div>
 
-      {/* Actions */}
       <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:justify-end">
         <button
           type="button"
           onClick={onBack}
-          className="rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+          className="cursor-pointer rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
         >
           Back
         </button>
@@ -177,7 +180,7 @@ const BookingForm = ({ onSubmitSuccess, onBack }: BookingFormProps) => {
           type="submit"
           disabled={isSubmitting}
           aria-busy={isSubmitting}
-          className="flex items-center justify-center rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800 disabled:opacity-50"
+          className="cursor-pointer flex items-center justify-center rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800 disabled:opacity-50"
         >
           {isSubmitting ? (
             <>

@@ -1,17 +1,32 @@
 import type { TripSummaryData } from "@/lib/types";
 import { steps } from "@/lib/bookingSteps";
 import { useState } from "react";
-import BookingForm from "./BookingFrom";
+import BookingForm from "./BookingFromStep";
 import StepIndicator from "./StepIndicator";
 import TripSummary from "./TripSummary";
+import TripDetails from "./TripDetailsStep";
+import ReviewBookingStep from "./ReviewBookingStep";
+import { BookingFormValues } from "@/lib/bookingFormSchema";
 
 type BookingPageProps = {
   message: string;
   trip: TripSummaryData;
 };
 
+const initialTravellerDetails: BookingFormValues = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  travellers: "",
+  phone: "",
+  specialRequests: "",
+};
+
 const BookingFlow = ({ message, trip }: BookingPageProps) => {
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(2);
+  const [travellerDetails, setTravellerDetails] = useState<BookingFormValues>(
+    initialTravellerDetails
+  );
   return (
     <div className="min-h-screen bg-teal-50/60">
       <header className="sticky top-0 z-10 border-b border-gray-200 bg-white/80 backdrop-blur">
@@ -31,19 +46,9 @@ const BookingFlow = ({ message, trip }: BookingPageProps) => {
         {currentStep === 1 && (
           <div className="rounded-xl bg-white p-6 shadow-md sm:p-8">
             <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">
-              Step 1
+              Trip Details
             </h1>
-            <p className="mt-1 text-sm text-gray-500">Step 1 – coming soon.</p>
-
-            <div className="mt-6 flex justify-end">
-              <button
-                type="button"
-                onClick={() => setCurrentStep(2)}
-                className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700"
-              >
-                Continue
-              </button>
-            </div>
+            <TripDetails onNext={() => setCurrentStep(2)} />
           </div>
         )}
 
@@ -61,8 +66,12 @@ const BookingFlow = ({ message, trip }: BookingPageProps) => {
 
               <div className="mt-6">
                 <BookingForm
+                  defaultValues={travellerDetails}
                   onBack={() => setCurrentStep(1)}
-                  onSubmitSuccess={() => setCurrentStep(3)}
+                  onSubmitSuccess={(values) => {
+                    setTravellerDetails(values);
+                    setCurrentStep(3);
+                  }}
                 />
               </div>
             </div>
@@ -74,17 +83,14 @@ const BookingFlow = ({ message, trip }: BookingPageProps) => {
             <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">
               Payment
             </h1>
-            <p className="mt-1 text-sm text-gray-500">Step 3 – coming soon.</p>
 
-            <div className="mt-6 flex justify-start">
-              <button
-                type="button"
-                onClick={() => setCurrentStep(2)}
-                className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
-              >
-                Back
-              </button>
-            </div>
+            <p className="mt-1 text-sm text-gray-500">
+              Review your traveller details before payment.
+            </p>
+            <ReviewBookingStep
+              travellerDetails={travellerDetails}
+              onBack={() => setCurrentStep(2)}
+            />
           </div>
         )}
       </main>
