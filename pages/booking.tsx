@@ -1,6 +1,7 @@
 import { GetServerSideProps } from "next";
 import { mockTripSummary } from "@/lib/mockData";
 import type { TripSummaryData } from "@/lib/types";
+import BookingFlow from "@/components/BookingFlow";
 
 type BookingPageProps = {
   message: string;
@@ -18,11 +19,6 @@ export const getServerSideProps: GetServerSideProps<
   };
 };
 
-export default function BookingPage({ message, trip }: BookingPageProps) {
-  console.log(message, trip);
-  return (
-    <main>
-      <p>Your implementation goes here.</p>
-    </main>
-  );
+export default function BookingPage(props: BookingPageProps) {
+  return <BookingFlow {...props} />;
 }

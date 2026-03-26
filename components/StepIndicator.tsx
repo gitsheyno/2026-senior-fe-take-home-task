@@ -39,8 +39,8 @@ const StepIndicator = ({ steps, currentStep }: StepIndicatorProps) => {
                     isActive
                       ? "text-gray-900"
                       : isCompleted
-                      ? "text-gray-600"
-                      : "text-gray-400"
+                      ? "text-gray-700"
+                      : "text-gray-600"
                   }`}
                 >
                   {step.label}
