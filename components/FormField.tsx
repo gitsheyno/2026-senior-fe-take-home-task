@@ -7,7 +7,12 @@ type FormFieldProps = {
   required?: boolean;
   children: ReactNode;
 };
-
+/**
+ * FormField
+ *
+ * Reusable wrapper for form inputs.
+ * Renders label, field content, and associated error message.
+ */
 const FormField = ({
   id,
   label,

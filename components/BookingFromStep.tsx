@@ -14,6 +14,12 @@ type BookingFormProps = {
   onBack: () => void;
 };
 
+/**
+ * BookingForm
+ *
+ * Handles traveller input, validation, and submission.
+ * Uses React Hook Form + Zod for state and validation.
+ */
 const BookingForm = ({
   onSubmitSuccess,
   onBack,

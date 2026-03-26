@@ -10,6 +10,12 @@ type ReviewBookingStepProps = {
   onBack: () => void;
 };
 
+/**
+ * ReviewBookingStep
+ *
+ * Displays entered traveller details for review
+ * before proceeding to payment.
+ */
 const ReviewBookingStep = ({
   travellerDetails,
   onBack,
@@ -18,7 +24,7 @@ const ReviewBookingStep = ({
     <>
       <div className="mt-6 rounded-lg border border-gray-200 p-4 text-sm text-gray-700">
         <p>
-          <strong>Name:</strong> {travellerDetails.firstName}
+          <strong>Name:</strong> {travellerDetails.firstName}{" "}
           {travellerDetails.lastName}
         </p>
         <p>

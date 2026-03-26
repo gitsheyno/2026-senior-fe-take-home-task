@@ -1,6 +1,12 @@
 type TripDetailsProps = {
   onNext: () => void;
 };
+/**
+ * TripDetails
+ *
+ * Placeholder for step 1 of the booking flow.
+ * Allows navigation to the next step.
+ */
 const TripDetails = ({ onNext }: TripDetailsProps) => {
   return (
     <>
@@ -9,7 +15,7 @@ const TripDetails = ({ onNext }: TripDetailsProps) => {
         <button
           type="button"
           onClick={() => onNext()}
-          className="rounded-lg cursor-pointer bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700"
+          className="rounded-lg cursor-pointer bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800"
         >
           Continue
         </button>

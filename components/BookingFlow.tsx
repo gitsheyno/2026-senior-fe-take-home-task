@@ -22,6 +22,20 @@ const initialTravellerDetails: BookingFormValues = {
   specialRequests: "",
 };
 
+/**
+ * BookingFlow
+ *
+ * Main client-side container for the booking experience.
+ * Handles step navigation and persists form data across steps.
+ *
+ * Responsibilities:
+ * - Manage current step in the booking flow
+ * - Keep traveller details state persistent between steps
+ * - Render the appropriate step (trip details, form, review)
+ *
+ * Server-fetched data (trip info) is received via props,
+ * while all interactions and state updates are handled on the client.
+ */
 const BookingFlow = ({ message, trip }: BookingPageProps) => {
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(2);
   const [travellerDetails, setTravellerDetails] = useState<BookingFormValues>(
@@ -31,9 +45,10 @@ const BookingFlow = ({ message, trip }: BookingPageProps) => {
     <div className="min-h-screen bg-teal-50/60">
       <header className="sticky top-0 z-10 border-b border-gray-200 bg-white/80 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-4">
-          <span className="text-xl font-semibold tracking-tight text-gray-900">
-            Voyageur
-          </span>
+          <div className="flex flex-col">
+            <span className="text-xs text-gray-500">{message}</span>
+          </div>
+
           <span className="text-xs text-gray-500">Secure booking</span>
         </div>
       </header>

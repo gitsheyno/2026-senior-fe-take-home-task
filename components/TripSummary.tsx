@@ -6,16 +6,21 @@ import type { TripSummaryData } from "@/lib/types";
 type TripSummaryProps = {
   trip: TripSummaryData;
 };
-
+/**
+ * TripSummary
+ *
+ * Displays server-provided trip information.
+ * Includes title, dates, and location overview.
+ */
 const TripSummary = ({ trip }: TripSummaryProps) => {
   return (
     <section
       aria-labelledby="trip-summary-title"
       className="overflow-hidden rounded-xl bg-white shadow-md"
     >
-      <div className="relative h-40 sm:48">
+      <div className="relative h-40 sm:h-48">
         <Image
-          loading="eager"
+          property="true"
           src={tripHero}
           alt={trip.image.alt}
           className="h-full w-full object-cover"

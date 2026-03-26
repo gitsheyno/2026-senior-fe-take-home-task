@@ -9,11 +9,16 @@ type StepIndicatorProps = {
   steps: Step[];
   currentStep: number;
 };
-
+/**
+ * StepIndicator
+ *
+ * Displays the current progress in the booking flow.
+ * Highlights active and completed steps.
+ */
 const StepIndicator = ({ steps, currentStep }: StepIndicatorProps) => {
   return (
     <nav aria-label="Booking progress" className="w-full">
-      <ul className="flex items-center justify-center gap-3 sm:gap-6">
+      <ol className="flex items-center justify-center gap-3 sm:gap-6">
         {steps.map((step, index) => {
           const isActive = step.number === currentStep;
           const isCompleted = step.number < currentStep;
@@ -24,7 +29,7 @@ const StepIndicator = ({ steps, currentStep }: StepIndicatorProps) => {
                 <span
                   className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-semibold transition ${
                     isActive
-                      ? "bg-teal-600 text-white shadow-md"
+                      ? "bg-teal-700 text-white shadow-md"
                       : isCompleted
                       ? "bg-green-600 text-white"
                       : "bg-gray-200 text-gray-500"
@@ -58,7 +63,7 @@ const StepIndicator = ({ steps, currentStep }: StepIndicatorProps) => {
             </li>
           );
         })}
-      </ul>
+      </ol>
     </nav>
   );
 };
